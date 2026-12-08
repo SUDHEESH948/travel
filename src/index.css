@@ -247,7 +247,7 @@ h1 em {
 .hero-image {
   position: absolute;
   inset: 0;
-  background: url("/images/travelex-hero.png") center / cover no-repeat;
+  background: url("./assets/munnar-hero.jpg") center / cover no-repeat;
   animation: hero-zoom 16s ease-in-out infinite alternate;
 }
 .hero-overlay {
@@ -256,9 +256,9 @@ h1 em {
   background:
     linear-gradient(
       90deg,
-      rgba(8, 18, 50, 0.77) 0%,
-      rgba(12, 24, 60, 0.45) 45%,
-      rgba(5, 16, 38, 0.05) 80%
+      rgba(8, 18, 36, 0.56) 0%,
+      rgba(8, 18, 36, 0.32) 46%,
+      transparent 78%
     ),
     linear-gradient(0deg, rgba(8, 19, 49, 0.55), transparent 45%);
 }
@@ -1241,12 +1241,12 @@ footer {
     height: 92svh;
   }
   .hero-image {
-    background-position: 61% center;
+    background-position: 78% center;
   }
   .hero-overlay {
     background:
-      linear-gradient(90deg, rgba(8, 18, 50, 0.76), rgba(8, 18, 50, 0.12)),
-      linear-gradient(0deg, rgba(8, 18, 50, 0.7), transparent 60%);
+      linear-gradient(90deg, rgba(8, 18, 36, 0.74), rgba(8, 18, 36, 0.2)),
+      linear-gradient(0deg, rgba(8, 18, 36, 0.58), transparent 75%);
   }
   .hero-content {
     padding-top: 165px;
