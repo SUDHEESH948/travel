@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { CinematicHero, PhotoGallery, ResponsivePhoto } from "./TravelMedia";
+import { ReviewCarousel } from "./ReviewCarousel";
 import { destinations, destinationLink, enquiryLink, experiences, photo, type Destination } from "./travel";
 
 type IconName =
@@ -688,20 +689,22 @@ function App() {
               <em>Our Travellers.</em>
             </h2>
           </div>
-          <article className="testimonial-card">
-            <div className="stars">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Icon key={star} name="star" size={17} />
-              ))}
-            </div>
-            <blockquote>“TravelEx understood exactly how we wanted to travel. Every detail felt considered, yet nothing felt over-planned.”</blockquote>
-            <div className="reviewer">
-              <span>
-                <strong>Aarav & Meera</strong>
-                <small>Maldives · February 2025</small>
-              </span>
-            </div>
-          </article>
+          <ReviewCarousel>
+            <article className="testimonial-card">
+              <div className="stars">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Icon key={star} name="star" size={17} />
+                ))}
+              </div>
+              <blockquote>“TravelEx understood exactly how we wanted to travel. Every detail felt considered, yet nothing felt over-planned.”</blockquote>
+              <div className="reviewer">
+                <span>
+                  <strong>Aarav & Meera</strong>
+                  <small>Maldives · February 2025</small>
+                </span>
+              </div>
+            </article>
+          </ReviewCarousel>
         </div>
       </section>
 
