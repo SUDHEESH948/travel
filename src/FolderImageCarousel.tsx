@@ -4,10 +4,11 @@ type FolderImageCarouselProps = {
   folder: string;
   label: string;
   imageLabel: string;
+  batchSize?: number;
   children?: ReactNode;
 };
 
-export function FolderImageCarousel({ folder, label, imageLabel, children }: FolderImageCarouselProps) {
+export function FolderImageCarousel({ folder, label, imageLabel, batchSize = 1, children }: FolderImageCarouselProps) {
   const imagePath = `${import.meta.env.BASE_URL}travel/${folder}/`;
   const [images, setImages] = useState<string[]>([]);
   const [active, setActive] = useState(0);
@@ -28,14 +29,33 @@ export function FolderImageCarousel({ folder, label, imageLabel, children }: Fol
   }, [imagePath]);
 
   useEffect(() => {
-    if (images.length < 2) return;
+    if (images.length <= batchSize) return;
     const timer = window.setInterval(() => {
-      setActive((index) => (index + 1) % images.length);
+      setActive((index) => (index + batchSize) % images.length);
     }, 2000);
     return () => window.clearInterval(timer);
-  }, [images.length]);
+  }, [batchSize, images.length]);
 
   if (!images.length) return children;
+
+  if (batchSize > 1) {
+    return (
+      <div className="customer-photo-grid" role="region" aria-label={label}>
+        {Array.from({ length: Math.min(batchSize, images.length) }, (_, offset) => {
+          const index = (active + offset) % images.length;
+          const file = images[index];
+          return (
+            <img
+              key={offset}
+              src={`${imagePath}${encodeURIComponent(file)}`}
+              alt={`${imageLabel} ${index + 1}`}
+              loading="lazy"
+            />
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div className="review-carousel" role="region" aria-label={label}>

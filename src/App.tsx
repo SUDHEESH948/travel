@@ -513,7 +513,7 @@ function App() {
           <div className="section-heading">
             <h2 id="happy-customers">Happy <em>Customers</em></h2>
           </div>
-          <FolderImageCarousel folder="happy-customers" label="Customer photos" imageLabel="Customer photo" />
+          <FolderImageCarousel folder="happy-customers" label="Customer photos" imageLabel="Customer photo" batchSize={6} />
         </div>
       </section>
 
