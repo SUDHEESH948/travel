@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { CinematicHero, PhotoGallery, ResponsivePhoto } from "./TravelMedia";
+import { destinations, destinationLink, enquiryLink, experiences, photo, type Destination } from "./travel";
 
 type IconName =
   | "arrow"
@@ -7,6 +9,7 @@ type IconName =
   | "chevron"
   | "clock"
   | "compass"
+  | "facebook"
   | "globe"
   | "headset"
   | "heart"
@@ -51,6 +54,9 @@ const paths: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
     </>
+  ),
+  facebook: (
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   ),
   globe: (
     <>
@@ -163,7 +169,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 
 function Logo() {
   return (
-    <a className="logo" href="#home" aria-label="TravelEx Travel and Tours home">
+    <a className="logo" href="./#home" aria-label="TravelEx Travel and Tours home">
       <img src={`${import.meta.env.BASE_URL}travelex-logo-light.png`} alt="" width={538} height={147} />
     </a>
   );
@@ -187,77 +193,6 @@ function Button({
     </a>
   );
 }
-
-const destinations = [
-  {
-    name: "Switzerland",
-    subtitle: "Alpine serenity",
-    image:
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1400&q=85",
-    className: "destination-large",
-  },
-  {
-    name: "Maldives",
-    subtitle: "Ocean bliss",
-    image:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    name: "Dubai",
-    subtitle: "Desert luxury",
-    image:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    name: "Bali",
-    subtitle: "Island soul",
-    image:
-      "https://images.unsplash.com/photo-1533669955142-6a73332af4db?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    name: "Thailand",
-    subtitle: "Tropical wonder",
-    image:
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    name: "Singapore",
-    subtitle: "City in a garden",
-    image:
-      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=85",
-    className: "destination-wide",
-  },
-];
-
-const packages = [
-  {
-    category: "Honeymoon",
-    title: "Maldives Private Escape",
-    location: "North Malé Atoll, Maldives",
-    duration: "5 nights · 6 days",
-    image:
-      "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1000&q=85",
-    tags: ["Overwater villa", "Private transfers"],
-  },
-  {
-    category: "International",
-    title: "Swiss Alpine Passage",
-    location: "Lucerne & Interlaken",
-    duration: "7 nights · 8 days",
-    image:
-      "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1000&q=85",
-    tags: ["Scenic rail", "Boutique stays"],
-  },
-  {
-    category: "Family",
-    title: "Bali, At Your Own Pace",
-    location: "Ubud & Nusa Dua, Bali",
-    duration: "6 nights · 7 days",
-    image:
-      "https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=1000&q=85",
-    tags: ["Private guide", "Curated experiences"],
-  },
-];
 
 const services: { icon: IconName; title: string; copy: string }[] = [
   {
@@ -294,31 +229,129 @@ const services: { icon: IconName; title: string; copy: string }[] = [
   },
 ];
 
-const reviews = [
-  {
-    quote:
-      "TravelEx understood exactly how we wanted to travel. Every detail felt considered, yet nothing felt over-planned.",
-    name: "Aarav & Meera",
-    trip: "Maldives · February 2025",
-    image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=85",
-  },
-  {
-    quote:
-      "From the first call to our flight home, the team was responsive and genuinely thoughtful. Switzerland was unforgettable.",
-    name: "Rohan Kapoor",
-    trip: "Switzerland · January 2025",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=85",
-  },
-];
+const params = new URLSearchParams(window.location.search);
+const destination = destinations.find((item) => item.id === params.get("destination"));
+const selectedPackage = destination?.packageName === params.get("package") ? destination?.packageName : undefined;
+const navItems = [["Home", "home"], ["Destinations", "destinations"], ["Packages", "packages"], ["Services", "services"], ["About Us", "about-us"], ["Gallery", "gallery"]];
+
+function DestinationOptions() {
+  return (
+    <>
+      <option value="" disabled>Select a destination</option>
+      {destinations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+    </>
+  );
+}
+
+function PackageCard({ item }: { item: Destination }) {
+  return (
+    <article className="package-card">
+      <div className="package-image">
+        <ResponsivePhoto id={item.id} role="package" alt={packageAlt[item.id]} width={1200} height={800} sizes="(max-width: 767px) 84vw, (max-width: 1024px) 48vw, 420px" />
+        <span>{item.category}</span>
+      </div>
+      <div className="package-body">
+        <div className="package-meta"><span><Icon name="clock" size={16} /> {item.duration} suggested</span></div>
+        <h3>{item.packageName}</h3>
+        <p className="location"><Icon name="map" size={17} /> {item.highlights.join(" · ")}</p>
+        <p className="package-activities">{item.activities[0]}.</p>
+        <div className="package-tags" aria-label="Suggested inclusions">
+          {item.tags.map((tag) => <span key={tag}><Icon name="check" size={14} />{tag}</span>)}
+        </div>
+        <Button href={enquiryLink(item.id, item.packageName)} variant="secondary">Enquire Now</Button>
+      </div>
+    </article>
+  );
+}
+
+const packageAlt = {
+  lakshadweep: "Beach scenery on Bangaram Island",
+  thailand: "The coast at Ao Nang, Krabi",
+  maldives: "Beach and lagoon at a Maldives island resort",
+  malaysia: "Beach resort setting in Langkawi",
+  bali: "Private pool villa in Bali",
+  kashmir: "A houseboat on Dal Lake in Srinagar",
+};
+
+const relatedDestinations = {
+  lakshadweep: ["maldives", "thailand"],
+  thailand: ["malaysia", "bali"],
+  maldives: ["lakshadweep", "bali"],
+  malaysia: ["thailand", "bali"],
+  bali: ["thailand", "maldives"],
+  kashmir: ["lakshadweep", "thailand"],
+};
+
+function DestinationDetails({ item }: { item: Destination }) {
+  const related = destinations.filter((other) => relatedDestinations[item.id].includes(other.id));
+  return (
+    <>
+      <section className="detail-banner" id="home">
+        <ResponsivePhoto id={item.id} role="banner" alt={bannerAlt[item.id]} width={1600} height={1000} sizes="100vw" priority />
+        <div className="hero-overlay" />
+        <div className="container detail-heading">
+          <a href="./#destinations">← All destinations</a>
+          <h1>{item.name}</h1>
+          <p>{item.intro}</p>
+          <Button variant="light">Plan a {item.name} Trip</Button>
+        </div>
+      </section>
+      <section className="section detail-section" id="destinations">
+        <div className="container">
+          <div className="section-heading"><h2>Explore <em>{item.name}.</em></h2><p className="heading-copy">{item.overview}</p></div>
+          <h3>Popular attractions</h3>
+          <div className="detail-attractions">
+            {item.attractions.map(([name, description], index) => (
+              <article key={name}>
+                <ResponsivePhoto id={item.id} role={`attraction-${index + 1}`} alt={`${name}, ${item.name}`} width={900} height={650} sizes="(max-width: 767px) 94vw, 32vw" />
+                <h4>{name}</h4>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="detail-guide">
+            <article><h3>Things to do</h3><ul>{item.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul></article>
+            <article><h3>Suggested itinerary</h3><ol>{item.itinerary.map((day) => <li key={day}>{day}</li>)}</ol></article>
+            <article><h3>Best time to visit</h3><p>{item.season}</p></article>
+            <article><h3>Where to stay</h3><p>{item.stay}</p></article>
+            <article><h3>Suggested inclusions</h3><ul>{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></article>
+            <article><h3>Typical exclusions</h3><p>Flights, insurance, personal expenses, optional upgrades and meals or activities outside your agreed itinerary.</p></article>
+          </div>
+        </div>
+      </section>
+      <PhotoGallery destination={item} />
+      <section className="section package-section" id="packages">
+        <div className="container">
+          <div className="section-heading"><h2>Related <em>Packages.</em></h2></div>
+          <div className="package-row">
+            {[item, ...related].map((option) => <PackageCard item={option} key={option.id} />)}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+const bannerAlt = {
+  lakshadweep: "Aerial view of Agatti and its lagoon",
+  thailand: "A sheltered lagoon among limestone cliffs in Krabi",
+  maldives: "A sandbank and blue water in the Maldives",
+  malaysia: "The coast at Tanjung Rhu, Langkawi",
+  bali: "The steep coast above Diamond Beach, Bali",
+  kashmir: "A mountain landscape near Sonamarg",
+};
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All Packages");
-  const [review, setReview] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
+  const [draftLink, setDraftLink] = useState("");
+  const [findDestination, setFindDestination] = useState("");
+  const [findDate, setFindDate] = useState("");
+  const [findTravellers, setFindTravellers] = useState("");
+  const [preferred, setPreferred] = useState(destination?.id ?? "");
+  const [travelDate, setTravelDate] = useState("");
+  const [travellers, setTravellers] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -327,9 +360,40 @@ function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const submit = (event: FormEvent) => {
+  useEffect(() => {
+    if (destination) {
+      document.title = `${destination.name} Travel Guide & Packages | TravelEx`;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", destination.intro);
+      document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+      document.querySelector('meta[property="og:description"]')?.setAttribute("content", destination.intro);
+      document.querySelector('meta[property="og:image"]')?.setAttribute("content", photo(destination.id, "banner"));
+    }
+    if (window.location.hash) {
+      window.requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
+    }
+  }, []);
+
+  const findTrip = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setPreferred(destinations.find((item) => item.id === findDestination)?.id ?? "");
+    setTravelDate(findDate);
+    setTravellers(findTravellers);
+    window.location.hash = "enquire";
+    document.getElementById("enquire")?.scrollIntoView();
+  };
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = destinations.find((item) => item.id === data.get("destination"))?.name;
+    const fields = [
+      ["Full name", data.get("name")], ["Phone", data.get("phone")], ["Email", data.get("email")],
+      ["Destination", name], ["Package", data.get("destination") === destination?.id ? selectedPackage : undefined],
+      ["Travel date", data.get("date")],
+      ["Travellers", data.get("travellers")], ["Requirements", data.get("requirements")],
+    ];
+    const body = fields.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join("\n");
+    setDraftLink(`mailto:hello@travelex.com?subject=${encodeURIComponent(`${name ?? "Travel"} enquiry`)}&body=${encodeURIComponent(body)}`);
   };
 
   return (
@@ -338,11 +402,11 @@ function App() {
         <div className="nav-shell">
           <Logo />
           <nav className={`desktop-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
-            {["Home", "Destinations", "Packages", "Services", "About Us"].map((item) => (
+            {navItems.map(([item, target]) => (
               <a
                 key={item}
                 onClick={() => setMenuOpen(false)}
-                href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+                href={`./#${target}`}
               >
                 {item}
               </a>
@@ -366,63 +430,34 @@ function App() {
         </div>
       </header>
 
-      <section className="hero" id="home">
-        <div className="hero-image" />
-        <div className="hero-overlay" />
-        <FlightPath className="hero-path" />
-        <div className="hero-content container">
-          <p className="eyebrow eyebrow-light">
-            <span /> Your journey starts here
-          </p>
-          <h1>
-            Explore Beyond
-            <br />
-            <em>Ordinary.</em>
-          </h1>
-          <p className="hero-copy">
-            Discover breathtaking destinations, unforgettable experiences and journeys designed
-            around you.
-          </p>
-          <div className="hero-actions">
-            <Button href="#destinations" variant="light">
-              Explore Destinations
-            </Button>
-            <Button href="#enquire" variant="outline">
-              Plan Your Trip
-            </Button>
-          </div>
-        </div>
-        <div className="scroll-note">
-          <span>Scroll to explore</span>
-          <i />
-        </div>
+      {destination ? <DestinationDetails item={destination} /> : <>
+      <CinematicHero>
         <div className="search-wrap container">
-          <form className="trip-search" onSubmit={submit}>
+          <form className="trip-search" onSubmit={findTrip}>
             <label>
               <Icon name="map" />
               <span>
                 <small>Destination</small>
-                <input aria-label="Destination" placeholder="Where do you want to go?" />
+                <select aria-label="Destination" required value={findDestination} onChange={(event) => setFindDestination(event.target.value)}><DestinationOptions /></select>
               </span>
             </label>
             <label>
               <Icon name="calendar" />
               <span>
                 <small>Travel date</small>
-                <input aria-label="Travel date" type="date" />
+                <input aria-label="Travel date" type="date" value={findDate} onChange={(event) => setFindDate(event.target.value)} />
               </span>
             </label>
             <label>
               <Icon name="travellers" />
               <span>
                 <small>Travellers</small>
-                <select aria-label="Number of travellers" defaultValue="">
-                  <option value="" disabled>
-                    2 adults
-                  </option>
-                  <option>1 traveller</option>
-                  <option>2 travellers</option>
-                  <option>Family of 4</option>
+                <select aria-label="Number of travellers" value={findTravellers} onChange={(event) => setFindTravellers(event.target.value)}>
+                  <option value="">Select travellers</option>
+                  <option value="1">1 traveller</option>
+                  <option value="2">2 travellers</option>
+                  <option value="3–4">Family of 4</option>
+                  <option value="5+">5 or more</option>
                 </select>
               </span>
             </label>
@@ -431,7 +466,7 @@ function App() {
             </button>
           </form>
         </div>
-      </section>
+      </CinematicHero>
 
       <section className="section destinations-section" id="destinations">
         <div className="container">
@@ -454,18 +489,17 @@ function App() {
           <div className="destination-grid">
             {destinations.map((item) => (
               <a
-                href="#enquire"
-                className={`destination-card ${item.className || ""}`}
+                href={destinationLink(item.id)}
+                className="destination-card"
                 key={item.name}
               >
-                <img src={item.image} alt={`${item.name} travel destination`} />
+                <ResponsivePhoto id={item.id} role="card" alt={item.cardAlt} width={800} height={1000} sizes="(max-width: 767px) 82vw, (max-width: 1024px) 48vw, 420px" />
                 <span className="destination-shade" />
                 <span className="destination-info">
-                  <small>{item.subtitle}</small>
                   <strong>{item.name}</strong>
-                </span>
-                <span className="circle-arrow">
-                  <Icon name="arrow" />
+                  <span className="destination-description">{item.intro}</span>
+                  <small>{item.highlights.join(" · ")}</small>
+                  <span className="destination-cta">Explore Destination <span aria-hidden="true">↗</span></span>
                 </span>
               </a>
             ))}
@@ -488,6 +522,7 @@ function App() {
               {["All Packages", "International", "Domestic", "Honeymoon", "Family"].map((item) => (
                 <button
                   className={filter === item ? "active" : ""}
+                  aria-pressed={filter === item}
                   key={item}
                   onClick={() => setFilter(item)}
                 >
@@ -497,50 +532,27 @@ function App() {
             </div>
           </div>
           <div className="package-row">
-            {packages
-              .filter((item) => filter === "All Packages" || item.category === filter)
-              .map((item) => (
-                <article className="package-card" key={item.title}>
-                  <div className="package-image">
-                    <img src={item.image} alt={item.title} />
-                    <span>{item.category}</span>
-                  </div>
-                  <div className="package-body">
-                    <div className="package-meta">
-                      <span>
-                        <Icon name="clock" size={16} />
-                        {item.duration}
-                      </span>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p className="location">
-                      <Icon name="map" size={17} />
-                      {item.location}
-                    </p>
-                    <div className="package-tags">
-                      {item.tags.map((tag) => (
-                        <span key={tag}>
-                          <Icon name="check" size={14} />
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <Button href="#enquire" variant="secondary">
-                      Enquire Now
-                    </Button>
-                  </div>
-                </article>
-              ))}
-            {packages.filter((item) => filter === "All Packages" || item.category === filter)
-              .length === 0 && (
-              <p className="empty-state">
-                More handpicked {filter.toLowerCase()} journeys are coming soon. Tell us what you
-                have in mind and we’ll create it for you.
-              </p>
-            )}
+            {destinations.filter((item) => filter === "All Packages" || item.category === filter)
+              .map((item) => <PackageCard item={item} key={item.id} />)}
           </div>
         </div>
       </section>
+
+      <section className="section experiences-section" id="experiences">
+        <div className="container">
+          <div className="section-heading"><h2>Travel for the <em>Experience.</em></h2></div>
+          <div className="experience-grid">
+            {experiences.map((experience) => (
+              <a key={experience.name} href={destinationLink(experience.id)}>
+                <ResponsivePhoto id={experience.id} role={experience.role} alt={experience.alt} width={800} height={800} sizes="(max-width: 1024px) 48vw, 310px" />
+                <span>{experience.name} <i aria-hidden="true">↗</i></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PhotoGallery />
 
       <section className="section services-section" id="services">
         <div className="container">
@@ -581,9 +593,9 @@ function App() {
       <section className="section about-section" id="about-us">
         <div className="container about-grid">
           <div className="about-image">
-            <img
-              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=90"
-              alt="Traveller overlooking a mountain landscape"
+            <ResponsivePhoto id="bali" role="about"
+              alt="Terraced green rice fields in Bali"
+              width={900} height={1050} sizes="(max-width: 767px) 94vw, 50vw"
             />
             <div className="experience-badge">
               <strong>12+</strong>
@@ -675,23 +687,6 @@ function App() {
               <br />
               <em>Our Travellers.</em>
             </h2>
-            <div className="review-controls">
-              <button
-                aria-label="Previous testimonial"
-                onClick={() => setReview((review - 1 + reviews.length) % reviews.length)}
-              >
-                <Icon name="arrow" />
-              </button>
-              <span>
-                {String(review + 1).padStart(2, "0")} / {String(reviews.length).padStart(2, "0")}
-              </span>
-              <button
-                aria-label="Next testimonial"
-                onClick={() => setReview((review + 1) % reviews.length)}
-              >
-                <Icon name="arrow" />
-              </button>
-            </div>
           </div>
           <article className="testimonial-card">
             <div className="stars">
@@ -699,17 +694,18 @@ function App() {
                 <Icon key={star} name="star" size={17} />
               ))}
             </div>
-            <blockquote>“{reviews[review].quote}”</blockquote>
+            <blockquote>“TravelEx understood exactly how we wanted to travel. Every detail felt considered, yet nothing felt over-planned.”</blockquote>
             <div className="reviewer">
-              <img src={reviews[review].image} alt="" />
               <span>
-                <strong>{reviews[review].name}</strong>
-                <small>{reviews[review].trip} · Verified booking</small>
+                <strong>Aarav & Meera</strong>
+                <small>Maldives · February 2025</small>
               </span>
             </div>
           </article>
         </div>
       </section>
+
+      </>}
 
       <section className="enquiry-section" id="enquire">
         <div className="enquiry-bg" />
@@ -727,39 +723,39 @@ function App() {
               Share your travel dreams. One of our specialists will craft a journey that feels
               entirely yours.
             </p>
-            <a className="whatsapp-link" href="https://wa.me/" target="_blank" rel="noreferrer">
-              <Icon name="whatsapp" /> Chat with a travel expert
+            <a className="enquiry-contact-link" href="mailto:hello@travelex.com">
+              <Icon name="mail" /> Email a travel specialist
             </a>
           </div>
-          <form className="enquiry-form" onSubmit={submit}>
+          <form className="enquiry-form" onSubmit={submit} onChange={() => setDraftLink("")}>
             <div className="form-top">
               <span>Plan your journey</span>
-              <small>We’ll respond within one business day</small>
+              {selectedPackage && preferred === destination?.id && <small>{selectedPackage}</small>}
             </div>
             <div className="field-grid">
               <label>
                 <span>Full name</span>
-                <input required placeholder="Your name" />
+                <input name="name" autoComplete="name" required placeholder="Your name" />
               </label>
               <label>
                 <span>Phone number</span>
-                <input required type="tel" placeholder="+91 00000 00000" />
+                <input name="phone" autoComplete="tel" required type="tel" placeholder="Your phone number" />
               </label>
               <label>
                 <span>Email address</span>
-                <input required type="email" placeholder="you@email.com" />
+                <input name="email" autoComplete="email" required type="email" placeholder="you@email.com" />
               </label>
               <label>
                 <span>Preferred destination</span>
-                <input placeholder="Where to?" />
+                <select name="destination" required value={preferred} onChange={(event) => setPreferred(event.target.value as typeof preferred)}><DestinationOptions /></select>
               </label>
               <label>
                 <span>Travel date</span>
-                <input type="date" />
+                <input name="date" type="date" value={travelDate} onChange={(event) => setTravelDate(event.target.value)} />
               </label>
               <label>
                 <span>Travellers</span>
-                <select defaultValue="">
+                <select name="travellers" value={travellers} onChange={(event) => setTravellers(event.target.value)}>
                   <option value="" disabled>
                     Select
                   </option>
@@ -771,21 +767,17 @@ function App() {
               </label>
               <label className="field-wide">
                 <span>Additional requirements</span>
-                <textarea placeholder="Tell us what would make this journey special..." />
+                <textarea name="requirements" placeholder="Tell us what would make this journey special..." />
               </label>
             </div>
             <div className="form-actions">
               <button className="form-submit">
-                Plan My Journey <Icon name="arrow" />
+                Prepare Enquiry <Icon name="arrow" />
               </button>
-              <a href="https://wa.me/" target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" /> WhatsApp
-              </a>
             </div>
-            {submitted && (
-              <p className="success-message">
-                <Icon name="check" /> Thank you. Your journey request is ready for our travel
-                specialist.
+            {draftLink && (
+              <p className="success-message" role="status">
+                Your enquiry is ready. <a href={draftLink}>Open it in your email app to send.</a>
               </p>
             )}
           </form>
@@ -802,18 +794,36 @@ function App() {
               Stories that stay with you.
             </p>
             <div className="socials">
-              <a href="#" aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/travelex_kannur/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TravelEx on Instagram"
+              >
                 <Icon name="instagram" />
               </a>
-              <a href="#" aria-label="LinkedIn">
-                <Icon name="linkedin" />
+              <a
+                href="https://www.facebook.com/TravelExTravelandTours/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TravelEx on Facebook"
+              >
+                <Icon name="facebook" />
+              </a>
+              <a
+                href="https://wa.me/919567488200"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Chat with TravelEx on WhatsApp"
+              >
+                <Icon name="whatsapp" />
               </a>
             </div>
           </div>
           <div className="footer-links">
             <strong>Explore</strong>
-            {["Home", "Destinations", "Packages", "About Us"].map((item) => (
-              <a href={`#${item.toLowerCase().replaceAll(" ", "-")}`} key={item}>
+            {navItems.map(([item, target]) => (
+              <a href={`./#${target}`} key={item}>
                 {item}
               </a>
             ))}
@@ -822,7 +832,7 @@ function App() {
             <strong>Services</strong>
             {["Flight Booking", "Visa Assistance", "Tour Packages", "Travel Insurance"].map(
               (item) => (
-                <a href="#services" key={item}>
+                <a href="./#services" key={item}>
                   {item}
                 </a>
               ),
@@ -830,34 +840,57 @@ function App() {
           </div>
           <div className="footer-contact">
             <strong>Start a conversation</strong>
-            <a href="tel:+910000000000">
-              <Icon name="phone" /> +91 00000 00000
+            <a href="tel:+919567488200">
+              <Icon name="phone" /> +91 95674 88200
             </a>
             <a href="mailto:hello@travelex.com">
               <Icon name="mail" /> hello@travelex.com
             </a>
-            <p>
-              <Icon name="map" /> India · Journeys worldwide
-            </p>
+            <a
+              href="https://share.google/R7VRAf64IOsXaftL3"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon name="map" /> Taliparamba, Kannur · Google Profile
+            </a>
           </div>
         </div>
         <div className="container footer-bottom">
           <span>© 2025 TravelEx Travel and Tours. All rights reserved.</span>
           <span>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms & Conditions</a>
+            <a href="/travel/photo-credits.html">Photo credits</a>
           </span>
         </div>
       </footer>
-      <a
-        className="floating-whatsapp"
-        href="https://wa.me/"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <Icon name="whatsapp" size={25} />
-      </a>
+      <div className="floating-actions" aria-label="Quick social and chat links">
+        <a
+          className="floating-social floating-instagram"
+          href="https://www.instagram.com/travelex_kannur/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="TravelEx on Instagram"
+        >
+          <Icon name="instagram" size={26} />
+        </a>
+        <a
+          className="floating-social floating-facebook"
+          href="https://www.facebook.com/TravelExTravelandTours/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="TravelEx on Facebook"
+        >
+          <Icon name="facebook" size={26} />
+        </a>
+        <a
+          className="floating-whatsapp"
+          href="https://wa.me/919567488200"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <Icon name="whatsapp" size={30} />
+        </a>
+      </div>
     </main>
   );
 }

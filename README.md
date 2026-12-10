@@ -1,4 +1,4 @@
-# React + TypeScript + Vite
+﻿# React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
@@ -32,3 +32,9 @@ If you are developing a production application, we recommend enabling type-aware
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 # travel
 # travel
+
+### TravelEx destination site
+
+Run `npm run dev` locally and `npm run build` to produce the static site. Destination and package links open the corresponding guide and prefill the enquiry form. The form prepares an email draft for the visitor to send.
+
+The responsive photographs are in [public/travel](public/travel). See [Photo credits](public/travel/photo-credits.html) for sources and licenses.

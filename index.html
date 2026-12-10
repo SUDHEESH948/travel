@@ -1,10 +1,28 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TravelEx — Travel and Tours</title>
+    <meta name="description" content="Explore Lakshadweep, Thailand, Maldives, Malaysia, Bali and Kashmir with TravelEx destination guides, suggested itineraries and custom travel packages." />
+    <meta property="og:title" content="TravelEx | Island Escapes &amp; Himalayan Journeys" />
+    <meta property="og:description" content="Discover six destinations with TravelEx, from the lagoons of Lakshadweep to the mountain valleys of Kashmir." />
+    <meta property="og:image" content="/travel/lakshadweep/hero.webp" />
+    <script>
+      if (!new URLSearchParams(location.search).has("destination")) {
+        const image = document.createElement("link");
+        image.rel = "preload";
+        image.as = "image";
+        image.href = matchMedia("(max-width: 767px)").matches
+          ? "/travel/lakshadweep/hero-mobile.webp"
+          : matchMedia("(max-width: 1024px)").matches
+            ? "/travel/lakshadweep/hero-tablet.webp"
+            : "/travel/lakshadweep/hero.webp";
+        image.fetchPriority = "high";
+        document.head.append(image);
+      }
+    </script>
+    <title>TravelEx | Lakshadweep, Thailand, Maldives, Malaysia, Bali &amp; Kashmir</title>
   </head>
   <body>
     <div id="root"></div>
