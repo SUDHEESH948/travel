@@ -4,10 +4,8 @@ import { existsSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
-const reviewFolder = 'travel/rewive'
-const manifestPath = `${reviewFolder}/images.json`
-
-function reviewImages(): Plugin {
+function folderImages(folder: string): Plugin {
+  const manifestPath = `${folder}/images.json`
   let directory: string
 
   function manifest() {
@@ -19,9 +17,9 @@ function reviewImages(): Plugin {
   }
 
   return {
-    name: 'review-images',
+    name: `folder-images:${folder}`,
     configResolved(config) {
-      directory = resolve(config.publicDir, reviewFolder)
+      directory = resolve(config.publicDir, folder)
     },
     configureServer(server) {
       const path = `${server.config.base}${manifestPath}`
@@ -40,5 +38,5 @@ function reviewImages(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), reviewImages()],
+  plugins: [react(), tailwindcss(), folderImages('travel/rewive'), folderImages('travel/happy-customers')],
 })

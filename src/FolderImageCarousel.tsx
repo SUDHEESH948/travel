@@ -1,14 +1,20 @@
 import { useEffect, useState, type ReactNode } from "react";
 
-const reviewPath = `${import.meta.env.BASE_URL}travel/rewive/`;
+type FolderImageCarouselProps = {
+  folder: string;
+  label: string;
+  imageLabel: string;
+  children?: ReactNode;
+};
 
-export function ReviewCarousel({ children }: { children: ReactNode }) {
+export function FolderImageCarousel({ folder, label, imageLabel, children }: FolderImageCarouselProps) {
+  const imagePath = `${import.meta.env.BASE_URL}travel/${folder}/`;
   const [images, setImages] = useState<string[]>([]);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${reviewPath}images.json`, { signal: controller.signal })
+    fetch(`${imagePath}images.json`, { signal: controller.signal })
       .then((response) => response.ok ? response.json() : [])
       .then((files: unknown) => {
         if (Array.isArray(files) && files.every((file) => typeof file === "string")) {
@@ -16,10 +22,10 @@ export function ReviewCarousel({ children }: { children: ReactNode }) {
         }
       })
       .catch(() => {
-        // Keep the text testimonial available if the image list cannot load.
+        // Show the fallback if the image list cannot load.
       });
     return () => controller.abort();
-  }, []);
+  }, [imagePath]);
 
   useEffect(() => {
     if (images.length < 2) return;
@@ -32,13 +38,13 @@ export function ReviewCarousel({ children }: { children: ReactNode }) {
   if (!images.length) return children;
 
   return (
-    <div className="review-carousel" role="region" aria-label="Traveller review images">
+    <div className="review-carousel" role="region" aria-label={label}>
       <div className="review-slides">
         {images.map((file, index) => (
           <img
             key={file}
-            src={`${reviewPath}${encodeURIComponent(file)}`}
-            alt={`Traveller review ${index + 1}`}
+            src={`${imagePath}${encodeURIComponent(file)}`}
+            alt={`${imageLabel} ${index + 1}`}
             aria-hidden={index !== active}
             className={index === active ? "is-active" : undefined}
             loading="lazy"

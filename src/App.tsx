@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { CinematicHero, PhotoGallery, ResponsivePhoto } from "./TravelMedia";
-import { ReviewCarousel } from "./ReviewCarousel";
+import { FolderImageCarousel } from "./FolderImageCarousel";
 import { destinations, destinationLink, enquiryLink, experiences, photo, type Destination } from "./travel";
 
 type IconName =
@@ -508,6 +508,15 @@ function App() {
         </div>
       </section>
 
+      <section className="section happy-customers-section" aria-labelledby="happy-customers">
+        <div className="container">
+          <div className="section-heading">
+            <h2 id="happy-customers">Happy <em>Customers</em></h2>
+          </div>
+          <FolderImageCarousel folder="happy-customers" label="Customer photos" imageLabel="Customer photo" />
+        </div>
+      </section>
+
       <section className="section package-section" id="packages">
         <div className="container">
           <p className="eyebrow">
@@ -689,7 +698,7 @@ function App() {
               <em>Our Travellers.</em>
             </h2>
           </div>
-          <ReviewCarousel>
+          <FolderImageCarousel folder="rewive" label="Traveller review images" imageLabel="Traveller review">
             <article className="testimonial-card">
               <div className="stars">
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -704,7 +713,7 @@ function App() {
                 </span>
               </div>
             </article>
-          </ReviewCarousel>
+          </FolderImageCarousel>
         </div>
       </section>
 
